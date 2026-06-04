@@ -1,0 +1,410 @@
+<!--
+  Alumno: Emmanuel Carreón González. Profesor: Antonio Montalvo Garcia. Materia: Seguridad Informática Básica. Semestre: 2026-2. Proyecto Final. Facultad de Ingeniería UNAM.
+-->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Guía completa sobre OCTAVE Allegro, la metodología de análisis y gestión de riesgos de seguridad de la información desarrollada por el SEI de Carnegie Mellon.">
+    <title>OCTAVE Allegro | Metodología de Análisis de Riesgos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- TODO: Eliminar la carpeta /respaldos antes de pasar a producción. 
+    Las credenciales temporales están en passwords.txt -->
+
+    <!-- Animated grid -->
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <!-- =========================================
+     HEADER
+========================================= -->
+    <header>
+        <div class="header-inner">
+
+            <!-- LOGO: CGE Logo -->
+            <a href="#inicio" class="logo-wrap" aria-label="OCTAVE Allegro – Inicio">
+                <img src="CGE_logo.png" alt="Logo CGE" class="logo-img-custom">
+                <div class="logo-name">
+                    <strong>Cybersec</strong>
+                    <span>OCTAVE Allegro</span>
+                </div>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <ul style="display: flex; align-items: center; gap: 0.5rem; list-style: none; margin: 0; padding: 0;">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#introduccion">Introducción</a></li>
+                    <li><a href="#fases">Fases</a></li>
+                    <li><a href="#" id="btn-login"
+                            style="color: var(--cyan); border: 1px solid rgba(159,18,57,0.3); padding: 0.35rem 0.8rem; margin-left: 0.5rem; border-radius: 6px; font-weight: 600;">Iniciar
+                            Sesión</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Modal de Login Falso -->
+    <div id="login-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-content login-falso">
+            <button id="close-login" class="modal-close" aria-label="Cerrar">&times;</button>
+            <div class="eyebrow" style="margin: 0 auto 1rem;">Solo Personal Autorizado</div>
+            <h3>Portal de Evaluación</h3>
+            <p class="modal-sub">Ingresa tus credenciales para acceder</p>
+            <form action="#" method="POST" onsubmit="verificarLogin(event)">
+                <div class="input-group">
+                    <label for="user">Usuario</label>
+                    <input type="text" id="user" name="user" placeholder="Ej. admin" required>
+                </div>
+                <div class="input-group">
+                    <label for="pass">Contraseña</label>
+                    <input type="password" id="pass" name="password" placeholder="Ingresa tu contraseña" required>
+                </div>
+                <button type="submit" class="hero-cta login-submit">Ingresar</button>
+                <p id="loginMessage"
+                    style="margin-top: 1rem; font-weight: 500; font-size: 0.9rem; min-height: 20px; transition: color 0.3s;">
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================
+     MAIN
+========================================= -->
+    <main>
+
+        <!-- ---- HERO ---- -->
+        <section id="inicio" class="section" style="padding-top:7rem; padding-bottom:3rem; text-align:center;">
+            <div class="wrap">
+                <div class="eyebrow" style="margin: 0 auto 1.5rem;">
+                    <!-- shield icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    Metodología de Análisis de Riesgos
+                </div>
+
+                <h1 class="hero-title">OCTAVE&nbsp;Allegro</h1>
+
+                <p class="hero-sub">
+                    Una metodología ágil y orientada a activos para identificar, evaluar y gestionar
+                    los riesgos de seguridad de la información, desarrollada por el
+                    <strong style="color:var(--cyan);">SEI de Carnegie Mellon</strong>.
+                </p>
+
+                <a href="#introduccion" class="hero-cta" aria-label="Descubrir la metodología OCTAVE Allegro">
+                    <!-- arrow icon -->
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 8v8M8 12l4 4 4-4" />
+                    </svg>
+                    Descubrir la metodología
+                </a>
+            </div>
+        </section>
+
+        <!-- ---- STATS BAR ---- -->
+        <div class="stats-bar" aria-label="Datos clave de la metodología">
+            <div class="wrap">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-num">8</span>
+                        <p class="stat-label">Pasos estructurados</p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">4</span>
+                        <p class="stat-label">Fases principales</p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">CIA</span>
+                        <p class="stat-label">Pilares evaluados</p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">+20</span>
+                        <p class="stat-label">Años de adopción</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ---- INTRO ---- -->
+        <section id="introduccion" class="section">
+            <div class="wrap">
+                <div class="intro-grid">
+
+                    <div class="intro-text reveal">
+                        <div class="eyebrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="16" x2="12" y2="12" />
+                                <line x1="12" y1="8" x2="12.01" y2="8" />
+                            </svg>
+                            ¿Qué es?
+                        </div>
+
+                        <h2>Análisis de riesgos centrado en activos críticos</h2>
+
+                        <p>
+                            <strong>OCTAVE Allegro</strong> (Operationally Critical Threat, Asset, and
+                            Vulnerability Evaluation) es un marco de evaluación de riesgos desarrollado por el
+                            <strong>Software Engineering Institute (SEI)</strong> de la Universidad Carnegie Mellon.
+                        </p>
+
+                        <p>
+                            Su diseño simplificado permite que equipos pequeños realicen evaluaciones
+                            completas sin necesidad de grandes inversiones en infraestructura o
+                            conocimientos técnicos avanzados, manteniendo al mismo tiempo un rigor
+                            metodológico de nivel empresarial.
+                        </p>
+
+                        <p>
+                            El enfoque orientado a activos permite priorizar los esfuerzos de protección
+                            sobre los recursos de información que más valor tienen para la organización,
+                            considerando tanto el entorno tecnológico como el humano y físico.
+                        </p>
+
+                        <div class="origin-chip" aria-label="Origen: SEI Carnegie Mellon University">
+                            <!-- building icon -->
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="9" width="18" height="12" />
+                                <path d="M3 9l9-6 9 6" />
+                            </svg>
+                            SEI &mdash; Carnegie Mellon University
+                        </div>
+                    </div>
+
+                    <div class="intro-panel reveal" style="transition-delay:0.15s">
+                        <h3>Características clave</h3>
+                        <ul class="feature-list">
+                            <li>
+                                <span class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="2,6 5,9 10,3" />
+                                    </svg></span>
+                                Enfoque centrado en activos críticos de información
+                            </li>
+                            <li>
+                                <span class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="2,6 5,9 10,3" />
+                                    </svg></span>
+                                Proceso ágil para equipos de cualquier tamaño
+                            </li>
+                            <li>
+                                <span class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="2,6 5,9 10,3" />
+                                    </svg></span>
+                                Identificación de amenazas basada en escenarios reales
+                            </li>
+                            <li>
+                                <span class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="2,6 5,9 10,3" />
+                                    </svg></span>
+                                Evaluación cualitativa: confidencialidad, integridad y disponibilidad
+                            </li>
+                            <li>
+                                <span class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="2,6 5,9 10,3" />
+                                    </svg></span>
+                                No requiere infraestructura tecnológica especial
+                            </li>
+                            <li>
+                                <span class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="2,6 5,9 10,3" />
+                                    </svg></span>
+                                Estrategias de mitigación priorizadas y accionables
+                            </li>
+                            <li>
+                                <span class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="2,6 5,9 10,3" />
+                                    </svg></span>
+                                Compatible con otros marcos como ISO 27001 y NIST
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ---- PHASES ---- -->
+        <section id="fases" class="section">
+            <div class="wrap">
+
+                <div class="section-head reveal">
+                    <div class="eyebrow" style="margin: 0 auto 1rem;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg>
+                        Los 8 pasos de OCTAVE Allegro
+                    </div>
+                    <h2>Fases de la&nbsp;Metodología</h2>
+                    <p>Un proceso sistemático y secuencial para una evaluación de riesgos completa</p>
+                </div>
+
+                <div class="phases-grid" id="phases-grid" aria-label="Lista de pasos de OCTAVE Allegro">
+
+                    <!-- GROUP A -->
+                    <div class="phases-group-label reveal" aria-hidden="true">Preparación y establecimiento</div>
+
+                    <!-- Step 1 -->
+                    <article class="phase-card" aria-label="Paso 1">
+                        <div class="phase-top-bar" aria-hidden="true"></div>
+                        <div class="phase-badge" aria-hidden="true">1</div>
+                        <h3>Establecer Criterios de Medición</h3>
+                        <p>
+                            Definir los criterios cualitativos para medir el impacto de los riesgos sobre los
+                            activos: confidencialidad, integridad, disponibilidad, seguridad, finanzas y
+                            reputación organizacional.
+                        </p>
+                    </article>
+
+                    <!-- Step 2 -->
+                    <article class="phase-card" aria-label="Paso 2">
+                        <div class="phase-top-bar" aria-hidden="true"></div>
+                        <div class="phase-badge" aria-hidden="true">2</div>
+                        <h3>Desarrollar Perfil de Activos</h3>
+                        <p>
+                            Identificar y documentar los activos críticos de información: sus características,
+                            propietarios, ubicaciones y el valor estratégico que representan para la misión
+                            de la organización.
+                        </p>
+                    </article>
+
+                    <!-- GROUP B -->
+                    <div class="phases-group-label reveal" aria-hidden="true">Identificación de amenazas</div>
+
+                    <!-- Step 3 -->
+                    <article class="phase-card" aria-label="Paso 3">
+                        <div class="phase-top-bar" aria-hidden="true"></div>
+                        <div class="phase-badge" aria-hidden="true">3</div>
+                        <h3>Identificar Contenedores de Activos</h3>
+                        <p>
+                            Mapear los contenedores físicos y técnicos donde residen los activos: servidores,
+                            bases de datos, dispositivos móviles, instalaciones físicas y personas con acceso.
+                        </p>
+                    </article>
+
+                    <!-- Step 4 -->
+                    <article class="phase-card" aria-label="Paso 4">
+                        <div class="phase-top-bar" aria-hidden="true"></div>
+                        <div class="phase-badge" aria-hidden="true">4</div>
+                        <h3>Identificar Áreas de Preocupación</h3>
+                        <p>
+                            Detectar amenazas potenciales y vulnerabilidades que puedan afectar los activos,
+                            considerando actores internos, externos, eventos accidentales y fallas de
+                            infraestructura.
+                        </p>
+                    </article>
+
+                    <!-- Step 5 -->
+                    <article class="phase-card" aria-label="Paso 5">
+                        <div class="phase-top-bar" aria-hidden="true"></div>
+                        <div class="phase-badge" aria-hidden="true">5</div>
+                        <h3>Identificar Escenarios de Amenaza</h3>
+                        <p>
+                            Construir escenarios realistas que describan cómo un actor malicioso o un evento
+                            adverso podría comprometer cada activo, considerando el árbol de amenazas de
+                            OCTAVE Allegro.
+                        </p>
+                    </article>
+
+                    <!-- GROUP C -->
+                    <div class="phases-group-label reveal" aria-hidden="true">Evaluación y mitigación</div>
+
+                    <!-- Step 6 -->
+                    <article class="phase-card" aria-label="Paso 6">
+                        <div class="phase-top-bar" aria-hidden="true"></div>
+                        <div class="phase-badge" aria-hidden="true">6</div>
+                        <h3>Identificar Riesgos</h3>
+                        <p>
+                            Evaluar cada escenario de amenaza para determinar su nivel de riesgo, considerando
+                            la probabilidad de ocurrencia y el impacto potencial según los criterios de
+                            medición definidos en el paso 1.
+                        </p>
+                    </article>
+
+                    <!-- Step 7 -->
+                    <article class="phase-card" aria-label="Paso 7">
+                        <div class="phase-top-bar" aria-hidden="true"></div>
+                        <div class="phase-badge" aria-hidden="true">7</div>
+                        <h3>Analizar Riesgos</h3>
+                        <p>
+                            Calcular el puntaje de riesgo relativo para cada escenario usando las hojas de
+                            trabajo de OCTAVE Allegro, priorizando los que requieren atención inmediata
+                            según su criticidad global.
+                        </p>
+                    </article>
+
+                    <!-- Step 8 -->
+                    <article class="phase-card" aria-label="Paso 8">
+                        <div class="phase-top-bar" aria-hidden="true"></div>
+                        <div class="phase-badge" aria-hidden="true">8</div>
+                        <h3>Seleccionar Estrategias de Mitigación</h3>
+                        <p>
+                            Diseñar e implementar estrategias de tratamiento: reducir, transferir, evitar o
+                            aceptar los riesgos según su prioridad, los recursos disponibles y la tolerancia
+                            al riesgo de la organización.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================
+     FOOTER
+========================================= -->
+    <footer>
+        <div class="footer-inner">
+            <p class="footer-brand">
+                &copy; 2026 <strong>OCTAVE Allegro</strong> &mdash; Metodología de Análisis de Riesgos
+            </p>
+            <p class="footer-ref">
+                Basado en la publicación técnica del SEI &mdash;<br>
+                Carnegie Mellon University. Todos los derechos reservados.<br><br>
+                Alumno: Emmanuel Carreón González. Profesor: Antonio Montalvo Garcia.<br>
+                Materia: Seguridad Informática Básica. Semestre: 2026-2.<br>
+                Proyecto Final. Facultad de Ingeniería UNAM.
+            </p>
+        </div>
+        <div style="text-align: center; margin-top: 20px; font-size: 12px;">
+            <a href="/respaldos" style="color: #444; text-decoration: none;">Acceso Administrativo Interno</a>
+        </div>
+    </footer>
+
+    <!-- =========================================
+     JAVASCRIPT (Vanilla)
+========================================= -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
